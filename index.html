@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Affiliate ROAS Dashboard</title>
 <meta name="claude:search" content="Dashboard web untuk menghitung ROAS iklan dan komisi Shopee Affiliate dari CSV Meta Ads, TikTok Ads dan laporan Shopee, dengan pencocokan tag link dan nama iklan. Ada halaman masuk dan daftar dengan OTP email atau akun Google, akun trial satu kali proses data, aktivasi kode lisensi, dan panel admin kelola pengguna serta lisensi yang tersimpan di Google Sheet. Tampilan kartu putih membulat dengan aksen oranye, biru atau hitam.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5722'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 14v34h34'/%3E%3Cpath d='m23 38 9-9 7 7 11-13'/%3E%3Cpath d='M41 23h9v9'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#ff5722">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -272,6 +275,7 @@ tfoot td{font-weight:800;background:var(--soft);border-bottom:0;border-top:2px s
 .mh .x{border:0;background:none;min-height:34px;padding:4px;color:var(--mut)}
 .mi{width:42px;height:42px;border-radius:12px;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none}
 .mc{padding:20px 24px}.mf{display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid var(--line)}
+.up-m{width:min(620px,100%)!important;max-height:min(760px,calc(100vh - 48px))!important}
 .drawer{justify-content:flex-end;padding:0}.drawer .mb{height:100vh;max-height:none;border-radius:24px 0 0 24px;width:min(540px,100%)}
 .guide{background:light-dark(#f0f6ff,#141c2b);border:1px solid light-dark(#d6e6fb,#25324a);border-radius:16px;padding:16px;font-size:13px;color:light-dark(#334155,#cbd5e1)}
 .guide h4{margin:0 0 10px;font-size:15px;color:light-dark(#1e3a8a,#93c5fd)}.guide b.h{display:block;color:light-dark(#1e40af,#93c5fd);margin-top:10px}.guide p{margin:2px 0}.guide em{color:light-dark(#2563eb,#93c5fd)}
@@ -292,11 +296,11 @@ tfoot td{font-weight:800;background:var(--soft);border-bottom:0;border-top:2px s
 .qt{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:12px;border-radius:12px;padding:10px 12px;background:var(--accs);color:light-dark(#7c2d12,#fdba74)}
 </style>
 
-<div class="md drawer" id="mUpload"><div class="mb">
+<div class="md" id="mUpload"><div class="mb up-m">
   <div class="mh"><h3><span class="ib" style="background:var(--accs);color:var(--acc);border-radius:12px" data-i="upload"></span>Upload Laporan</h3>
     <div style="display:flex;gap:6px;align-items:center"><button class="pri sbtn" id="bGuide"><span data-i="info"></span>Panduan Format</button><button class="x" data-close aria-label="Tutup"><span data-i="x" data-s="20"></span></button></div></div>
   <div class="mc">
-    <div class="guide" id="guide">
+    <div class="guide" id="guide" style="margin-bottom:6px">
       <h4>Syarat Data & Panduan Penggunaan</h4>
       <b class="h">1. Ekspor laporan iklan di level iklan</b><p>Unduh CSV/Excel dari Meta atau TikTok Ads Manager pada tab <b>Iklan (Ad level)</b>, bukan Kampanye. Sistem membutuhkan nama tiap iklan untuk dicocokkan dengan tag Shopee.</p>
       <b class="h">2. Penamaan tag Shopee</b><p>Isi <b>Sub_id / Tag_link</b> pada Custom Link Shopee Affiliate dengan nama iklan yang sama. <em>Contoh: iklan "#VideoSepatu" memakai tag "VideoSepatu".</em> Huruf besar-kecil, spasi dan tanda # diabaikan.</p>
@@ -392,7 +396,7 @@ const CONFIG={
   GOOGLE_CLIENT_ID:'655567104349-qlqdge0kjcj4eivd9cgv62n443ouf4ao.apps.googleusercontent.com',   // Client ID OAuth Web untuk tombol Google (sama dengan di Code.gs)
   // Trial, nomor WA admin & daftar paket/harga diatur di sheet "Pengaturan" dan "Paket".
   // Nilai di bawah hanya dipakai untuk mode demo.
-  DEMO_SETTINGS:{trialDays:7,trialQuota:1,adminWa:'',pesanBeli:'Halo admin, saya ingin membeli lisensi paket {paket} untuk akun {email}',
+  DEMO_SETTINGS:{trialDays:7,trialQuota:1,showGuide:true,adminWa:'',pesanBeli:'Halo admin, saya ingin membeli lisensi paket {paket} untuk akun {email}',
     paket:[{nama:'Bulanan',hari:30,harga:50000},{nama:'3 Bulan',hari:90,harga:135000},{nama:'Tahunan',hari:365,harga:450000},{nama:'Permanen',hari:0,harga:990000}]}
 };
 </script>
@@ -870,7 +874,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.md.on').forEach
 
 /* ---------- upload ---------- */
 let staged=[];
-$('#bUpload').addEventListener('click',()=>{const d=today();$('#iDate').value=d;$('#iName').value=dName(d);$('#upErr').textContent='';renderStaged();openM('mUpload')});
+$('#bUpload').addEventListener('click',()=>{$('#guide').hidden=SET.showGuide===false;const d=today();$('#iDate').value=d;$('#iName').value=dName(d);$('#upErr').textContent='';renderStaged();openM('mUpload')});
 $('#bGuide').addEventListener('click',()=>$('#guide').hidden=!$('#guide').hidden);
 $('#iDate').addEventListener('change',e=>$('#iName').value=dName(e.target.value));
 const drop=$('#drop'),inp=$('#iFile');
