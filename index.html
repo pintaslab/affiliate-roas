@@ -302,10 +302,11 @@ tfoot td{font-weight:800;background:var(--soft);border-bottom:0;border-top:2px s
   <div class="mc">
     <div class="guide" id="guide" style="margin-bottom:6px">
       <h4>Syarat Data & Panduan Penggunaan</h4>
-      <b class="h">1. Ekspor laporan iklan di level iklan</b><p>Unduh CSV/Excel dari Meta atau TikTok Ads Manager pada tab <b>Iklan (Ad level)</b>, bukan Kampanye. Sistem membutuhkan nama tiap iklan untuk dicocokkan dengan tag Shopee.</p>
+      <b class="h">1. Ekspor laporan iklan</b><p>Unduh CSV/Excel dari Meta atau TikTok Ads Manager. Nama kampanye/iklan yang dibaca aplikasi (lihat poin 5) harus sama dengan tag Shopee, jadi satu kampanye/iklan untuk satu produk.</p>
       <b class="h">2. Penamaan tag Shopee</b><p>Isi <b>Sub_id / Tag_link</b> pada Custom Link Shopee Affiliate dengan nama iklan yang sama. <em>Contoh: iklan "#VideoSepatu" memakai tag "VideoSepatu".</em> Huruf besar-kecil, spasi dan tanda # diabaikan.</p>
       <b class="h">3. Bagaimana sistem menentukan “Organik”?</b><p>Tag Shopee yang tidak cocok dengan nama iklan mana pun di file iklan yang diunggah otomatis masuk kategori <b>tanpa iklan / organik</b>.</p>
       <b class="h">4. Syarat unggah</b><p>Biarkan format file bawaan Shopee apa adanya. Unggah semua file sekaligus: Meta Ads, TikTok Ads, laporan konversi Shopee, dan laporan klik Shopee (opsional). Pesanan berstatus batal tidak dihitung.</p>
+      <b class="h">5. Kolom yang dibaca</b><p>Setiap file yang diunggah punya bagian <b>Kolom yang dibaca</b>. Aplikasi memilih kolom secara otomatis sesuai default di bawah; buka bagian itu untuk memeriksa dan menggantinya bila nama kolom di file Anda berbeda. Pilihan terakhir Anda diingat di perangkat ini, dan tombol <em>Kembalikan ke default</em> mengembalikannya.</p><div id="guideCols"></div>
     </div>
     <div class="row2">
       <div><label class="lab" for="iDate">Tanggal Laporan <span class="req">*</span></label><input type="date" id="iDate"></div>
@@ -345,6 +346,7 @@ tfoot td{font-weight:800;background:var(--soft);border-bottom:0;border-top:2px s
 .pk{display:grid;gap:8px}.pki{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .pki span{display:block;font-size:12px;color:var(--mut)}.pkr{text-align:end}.pkr b{display:block}.pkr a{font-size:13px;font-weight:700;color:var(--acc)}
 .dvc{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px;margin:0 4px 4px 0;background:var(--soft);color:var(--mut);border:1px solid var(--line)}.dvc.on{background:var(--goods);color:var(--good);border-color:color-mix(in srgb,var(--good) 30%,transparent)}
+.gcol{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px;min-width:0}.gcol td,.gcol th{border:0;border-bottom:1px solid light-dark(#d6e6fb,#25324a);padding:4px 6px;text-align:start;font-family:inherit;white-space:normal;vertical-align:top;cursor:default;background:none;color:inherit;min-width:0}.gcol th{font-size:11px;color:light-dark(#1e40af,#93c5fd)}
 .codes{font-family:ui-monospace,monospace;font-size:13px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;white-space:pre-wrap;word-break:break-all}
 .cp{border:0;background:none;min-height:28px;padding:2px 6px;color:var(--mut)}
 </style>
@@ -396,7 +398,7 @@ const CONFIG={
   GOOGLE_CLIENT_ID:'655567104349-qlqdge0kjcj4eivd9cgv62n443ouf4ao.apps.googleusercontent.com',   // Client ID OAuth Web untuk tombol Google (sama dengan di Code.gs)
   // Trial, nomor WA admin & daftar paket/harga diatur di sheet "Pengaturan" dan "Paket".
   // Nilai di bawah hanya dipakai untuk mode demo.
-  DEMO_SETTINGS:{trialDays:7,trialQuota:1,showGuide:true,adminWa:'',pesanBeli:'Halo admin, saya ingin membeli lisensi paket {paket} untuk akun {email}',
+  DEMO_SETTINGS:{trialDays:7,trialQuota:1,showGuide:true,kolom:[{"jenis": "Meta Ads", "kolom": "Nama iklan", "nilai": "Nama kampanye | Nama iklan | Campaign name | Ad name"}, {"jenis": "Meta Ads", "kolom": "Biaya iklan", "nilai": "Jumlah yang dibelanjakan (IDR) | Amount spent (IDR)"}, {"jenis": "Meta Ads", "kolom": "Impresi", "nilai": "Impresi | Impressions"}, {"jenis": "Meta Ads", "kolom": "Klik", "nilai": "Hasil | Klik tautan | Results | Link clicks"}, {"jenis": "TikTok Ads", "kolom": "Nama iklan", "nilai": "Nama iklan | Ad name | Nama kampanye | Campaign name"}, {"jenis": "TikTok Ads", "kolom": "Biaya iklan", "nilai": "Biaya | Cost | Total cost"}, {"jenis": "TikTok Ads", "kolom": "Impresi", "nilai": "Impresi | Impressions"}, {"jenis": "TikTok Ads", "kolom": "Klik", "nilai": "Klik (tujuan) | Clicks (destination) | Klik | Clicks"}, {"jenis": "Shopee Konversi", "kolom": "Kolom tag", "nilai": "OTOMATIS"}, {"jenis": "Shopee Konversi", "kolom": "ID pesanan", "nilai": "ID Pemesanan | Order id"}, {"jenis": "Shopee Konversi", "kolom": "Status pesanan", "nilai": "Status Pesanan | Order Status"}, {"jenis": "Shopee Konversi", "kolom": "Nilai pembelian", "nilai": "Nilai Pembelian(Rp) | Purchase Value(Rp)"}, {"jenis": "Shopee Konversi", "kolom": "Komisi", "nilai": "Komisi Bersih Affiliate (Rp) | Affiliate Net Commission(Rp)"}, {"jenis": "Shopee Konversi", "kolom": "Hitung sekali per pesanan", "nilai": "YA"}, {"jenis": "Shopee Klik", "kolom": "Kolom tag", "nilai": "Tag_link | Sub_id1"}],adminWa:'',pesanBeli:'Halo admin, saya ingin membeli lisensi paket {paket} untuk akun {email}',
     paket:[{nama:'Bulanan',hari:30,harga:50000},{nama:'3 Bulan',hari:90,harga:135000},{nama:'Tahunan',hari:365,harga:450000},{nama:'Permanen',hari:0,harga:990000}]}
 };
 </script>
@@ -616,12 +618,13 @@ const TYPES={meta:'Meta Ads',tiktok:'TikTok Ads',order:'Shopee – konversi/komi
 const FIELDS={meta:[['name','Nama iklan',1],['spend','Biaya iklan',1],['impr','Impresi',0],['clicks','Klik',0]],tiktok:[['name','Nama iklan',1],['spend','Biaya iklan',1],['impr','Impresi',0],['clicks','Klik',0]],order:[['tag','Kolom tag',1],['oid','ID pesanan',0],['status','Status pesanan',0],['gmv','Nilai pembelian',0],['comm','Komisi',1]],click:[['tag','Kolom tag',1]],skip:[]};
 function findCol(h,res,exc){for(const re of res){const c=h.find(x=>re.test(x)&&!(exc&&exc.test(x)));if(c)return c}return ''}
 const NAME_RE=[/^(ad name|nama iklan|ad_name|nama ad)$/i,/ad name|nama iklan|nama ad/i];
+const ADS_RE=[...NAME_RE,/^(campaign name|nama kampanye)$/i];
 const tagCols=h=>{const a=h.filter(x=>/^(sub[_ ]?id|tag[_ ]?link)\s*\d*$/i.test(x.trim()));return a.length?a:h.filter(x=>/sub_?id|tag_?link/i.test(x))};
 function detect(h,fname){
   const H=h.join(' | ').toLowerCase(),f=fname.toLowerCase();
   if(/id pemesanan|order id|id pesanan|order_id|orderid/.test(H)&&/komisi|commission/.test(H))return'order';
   if(/click id|id klik|waktu klik|click time|clickid|click_id/.test(H))return'click';
-  if(findCol(h,NAME_RE)){
+  if(findCol(h,ADS_RE)){
     if(/tiktok/.test(f))return'tiktok';if(/meta|facebook|\bfb\b|instagram/.test(f))return'meta';
     if(/amount spent|dibelanjakan|reporting starts|awal pelaporan|link clicks|klik tautan|ad set|set iklan/.test(H))return'meta';
     if(/cost|biaya|ad group|grup iklan/.test(H))return'tiktok';return'meta';
@@ -658,7 +661,22 @@ async function readFile(file){
   const r=Papa.parse((await file.text()).replace(/^﻿/,''),{header:true,skipEmptyLines:true,transformHeader:h=>h.replace(/^﻿/,'').trim()});
   return{headers:(r.meta.fields||[]).filter(Boolean),rows:r.data};
 }
-const mkFile=(name,headers,rows)=>{const type=detect(headers,name);const f={id:rid(),name,headers,rows,type,map:autoMap(type,headers),tagCols:tagCols(headers)};f.dedupe=guessDedupe(f);return f};
+/* ---- default "Kolom yang dibaca": pilihan terakhir (perangkat ini) > sheet Kolom > tebakan otomatis ---- */
+const JENIS={metaads:'meta',tiktokads:'tiktok',shopeekonversi:'order',shopeekomisi:'order',shopeeklik:'click'};
+const FKEY={namaiklan:'name',namakampanye:'name',biayaiklan:'spend',impresi:'impr',klik:'clicks',kolomtag:'tag',idpesanan:'oid',statuspesanan:'status',nilaipembelian:'gmv',komisi:'comm',hitungsekaliperpesanan:'dedupe'};
+function sheetDef(t){const o={};(SET.kolom||[]).forEach(r=>{if(JENIS[norm(r.jenis)]===t&&FKEY[norm(r.kolom)])o[FKEY[norm(r.kolom)]]=String(r.nilai||'')});return o}
+const pickHdr=(h,alts)=>{for(const a of String(alts).split('|').map(x=>norm(x)).filter(Boolean)){const c=h.find(x=>norm(x)===a);if(c)return c}return''};
+const yes=v=>/^(ya|yes|true|1|y)$/i.test(String(v).trim());
+function smartMap(t,h){
+  const m=autoMap(t,h),tc=tagCols(h),d=sheetDef(t),mem=(ls.get('rt.colmap',{})||{})[t]||null;
+  for(const k in d){if(k==='dedupe')continue;if(k==='tag'&&/^(otomatis|\*|auto)$/i.test(d[k].trim())){m.tag=tc.length>1?'*':(tc[0]||m.tag);continue}const c=pickHdr(h,d[k]);if(c)m[k]=c}
+  if(mem&&mem.map)for(const k in mem.map){const v=mem.map[k];if(v==='*'?tc.length>1:h.includes(v))m[k]=v}
+  return m;
+}
+function initDedupe(f){const mem=(ls.get('rt.colmap',{})||{})[f.type];if(mem&&typeof mem.dedupe==='boolean')return mem.dedupe;const d=sheetDef(f.type).dedupe;if(d!==undefined&&d!=='')return yes(d);return guessDedupe(f)}
+function rememberMaps(files){const all=ls.get('rt.colmap',{})||{};files.forEach(f=>{if(f.type!=='skip')all[f.type]={map:Object.assign({},f.map),dedupe:f.type==='order'?!!f.dedupe:undefined}});ls.set('rt.colmap',all)}
+function resetMap(f){const all=ls.get('rt.colmap',{})||{};delete all[f.type];ls.set('rt.colmap',all);f.map=smartMap(f.type,f.headers);f.dedupe=initDedupe(f)}
+const mkFile=(name,headers,rows)=>{const type=detect(headers,name);const f={id:rid(),name,headers,rows,type,map:smartMap(type,headers),tagCols:tagCols(headers)};f.dedupe=initDedupe(f);return f};
 function processFiles(files){
   const ads={},tags={},seen=new Set(),sets={};let cancelled=0;
   const tg=(k,tag)=>tags[k]||(tags[k]={tag:tag||'(tanpa tag)',orders:0,gmv:0,comm:0,clicks:0});
@@ -874,7 +892,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.md.on').forEach
 
 /* ---------- upload ---------- */
 let staged=[];
-$('#bUpload').addEventListener('click',()=>{$('#guide').hidden=SET.showGuide===false;const d=today();$('#iDate').value=d;$('#iName').value=dName(d);$('#upErr').textContent='';renderStaged();openM('mUpload')});
+function renderGuideCols(){const L={meta:'Meta Ads',tiktok:'TikTok Ads',order:'Shopee Konversi',click:'Shopee Klik'};const rows=[];
+  for(const t of ['meta','tiktok','order','click']){const d=sheetDef(t);(FIELDS[t]||[]).forEach(([k,l])=>{if(d[k])rows.push([L[t],l,k==='tag'&&/^otomatis$/i.test(d[k].trim())?'Kolom tag pertama yang terisi (Sub_id / Tag_link)':d[k].split('|').map(x=>x.trim()).filter(Boolean).join(' / ')])});if(t==='order'&&d.dedupe)rows.push([L[t],'Hitung komisi sekali per pesanan',yes(d.dedupe)?'Ya':'Tidak'])}
+  $('#guideCols').innerHTML=rows.length?`<table class="gcol"><thead><tr><th>Jenis file</th><th>Kolom aplikasi</th><th>Dibaca dari kolom</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i&&rows[i-1][0]===r[0]?'':esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table><p class="sm" style="margin-top:6px">Default ini diatur admin di sheet <b>Kolom</b>. Beberapa nama dipisah “/”: dipakai yang pertama ditemukan di file.</p>`:''}
+$('#bUpload').addEventListener('click',()=>{renderGuideCols();$('#guide').hidden=SET.showGuide===false;const d=today();$('#iDate').value=d;$('#iName').value=dName(d);$('#upErr').textContent='';renderStaged();openM('mUpload')});
 $('#bGuide').addEventListener('click',()=>$('#guide').hidden=!$('#guide').hidden);
 $('#iDate').addEventListener('change',e=>$('#iName').value=dName(e.target.value));
 const drop=$('#drop'),inp=$('#iFile');
@@ -890,15 +911,15 @@ function renderStaged(){
     const miss=fields.filter(x=>x[2]&&!f.map[x[0]]).map(x=>x[1]);
     return `<div class="fc" data-id="${f.id}"><div class="h"><span class="n">${I('file',14)} ${esc(f.name)}</span><span><select data-k="type" aria-label="Jenis file">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}"${k===f.type?' selected':''}>${v}</option>`).join('')}</select> <button class="rm" data-k="rm" aria-label="Hapus file">${I('x',14)}</button></span></div>
       <div class="mut">${nf(f.rows.length)} baris</div>${miss.length?`<div class="warn">Kolom belum ditemukan: ${esc(miss.join(', '))}. Atur di “Kolom yang dibaca”.</div>`:''}
-      ${fields.length?`<details${miss.length?' open':''}><summary>Kolom yang dibaca</summary><div class="map">${fields.map(([k,l])=>`<span>${l}</span><select data-k="map" data-f="${k}">${opts(f.map[k]||'',k==='tag')}</select>`).join('')}${f.type==='order'?`<span>Komisi</span><label><input type="checkbox" data-k="dd"${f.dedupe?' checked':''} style="width:16px;min-height:0;height:16px;vertical-align:-3px"> hitung sekali per pesanan</label>`:''}</div></details>`:''}</div>`}).join('');
+      ${fields.length?`<details${miss.length?' open':''}><summary>Kolom yang dibaca</summary><div class="map">${fields.map(([k,l])=>`<span>${l}</span><select data-k="map" data-f="${k}">${opts(f.map[k]||'',k==='tag')}</select>`).join('')}${f.type==='order'?`<span>Komisi</span><label><input type="checkbox" data-k="dd"${f.dedupe?' checked':''} style="width:16px;min-height:0;height:16px;vertical-align:-3px"> hitung sekali per pesanan</label>`:''}</div><button class="ghost sm" data-k="reset" style="min-height:30px;padding:2px 0;margin-top:6px;color:var(--acc)!important">${I('ref',13)} Kembalikan ke default</button></details>`:''}</div>`}).join('');
   $('#bSave').disabled=!staged.some(f=>f.type!=='skip');
   $('#quota').innerHTML=U&&U.role==='trial'?`<div class="qt">${I('clock')}<span>Akun trial: menyimpan laporan memakai 1 kuota proses data. Sisa kuota: <b>${Math.max(0,U.kuota)}x</b>.</span></div>`:'';
 }
 $('#files').addEventListener('change',e=>{const c=e.target.closest('.fc');if(!c)return;const f=staged.find(x=>x.id===c.dataset.id),k=e.target.dataset.k;
-  if(k==='type'){f.type=e.target.value;f.map=autoMap(f.type,f.headers);f.dedupe=guessDedupe(f);renderStaged()}
+  if(k==='type'){f.type=e.target.value;f.map=smartMap(f.type,f.headers);f.dedupe=initDedupe(f);renderStaged()}
   else if(k==='map'){f.map[e.target.dataset.f]=e.target.value;if(/comm|oid/.test(e.target.dataset.f))f.dedupe=guessDedupe(f);renderStaged()}
   else if(k==='dd')f.dedupe=e.target.checked});
-$('#files').addEventListener('click',e=>{const b=e.target.closest('[data-k=rm]');if(b){staged=staged.filter(f=>f.id!==b.closest('.fc').dataset.id);renderStaged()}});
+$('#files').addEventListener('click',e=>{const rs=e.target.closest('[data-k=reset]');if(rs){const f=staged.find(x=>x.id===rs.closest('.fc').dataset.id);resetMap(f);renderStaged();const c=$(`.fc[data-id="${f.id}"] details`);if(c)c.open=true;toast('Kolom dikembalikan ke default');return}const b=e.target.closest('[data-k=rm]');if(b){staged=staged.filter(f=>f.id!==b.closest('.fc').dataset.id);renderStaged()}});
 function saveReport(date,name,files,demo){const p=processFiles(files);const r={id:rid(),date,name:name||dName(date),files:files.map(f=>f.name),ads:p.ads,tags:p.tags,cancelled:p.cancelled,manual:[],demo:!!demo};D.reports.push(r);D.reports.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);return r}
 $('#bSave').addEventListener('click',async e=>{
   const files=staged.filter(f=>f.type!=='skip'),err=$('#upErr');err.textContent='';
@@ -907,7 +928,7 @@ $('#bSave').addEventListener('click',async e=>{
   const btn=e.currentTarget;busy(btn,true,'Memproses data…');
   try{const r=await api('consume',{detail:`${name} · ${files.length} file`});U=r.user}
   catch(x){busy(btn,false);err.textContent=x.message;if(/kuota|masa aktif|lisensi/i.test(x.message)){closeM('mUpload');openLic(!U||!U.aktif)}return}
-  const rep=saveReport(date,name,files);saveD();staged=[];busy(btn,false);closeM('mUpload');V.sel=[];V.filter='all';renderAll();
+  rememberMaps(files);const rep=saveReport(date,name,files);saveD();staged=[];busy(btn,false);closeM('mUpload');V.sel=[];V.filter='all';renderAll();
   toast(`${rep.name} tersimpan: ${Object.keys(rep.ads).length} iklan, ${Object.keys(rep.tags).length} tag${rep.cancelled?`, ${rep.cancelled} pesanan batal diabaikan`:''}`,4000);
 });
 
